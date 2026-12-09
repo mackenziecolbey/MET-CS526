@@ -25,3 +25,62 @@ Get-Content "Final Exam Input Files\ski_input7.txt" | python problem1.py
 Get-Content "Final Exam Input Files\ski_input8.txt" | python problem1.py
 
 
+PROBLEM 2:
+
+Algorithm: For this problem, I used a greedy algorithm with a priority queue implemented using a heap. The main idea behind my algorithm is to always repair the largest existing crack at each time unit to minimize the amount of water entering the village. Repairing the largest crack removes the biggest possible source of incoming water at that time. Since all remaining cracks grow at the same rate, a larger crack will stay larger than a smaller crack until one of them is repaired. Fixing a smaller crack first would allow more water to enter the village. Therefore, repairing the largest crack first minimizes the amount of incoming water. At each time unit, I added all newly appearing cracks to the heap, removed the largest existing crack, and updated the water level by adding the combined size of the remaining cracks and subtracting the drainage amount. I kept track of the maximum water level throughout the simulation. If the water level reached or exceeded the threshold, the program stopped and printed FLOOD, then the time and water level. Otherwise, when all the cracks were repaired, the program printed SAFE and the maximum water level reached.
+
+Optimization:
+
+To make the program more efficient, I avoided updating the size of every crack individually at each time unit. Instead, I stored the initial size minus the arrival time in the heap. This allowed me to calculate the current size of a crack by adding the current time. I used negative values in the heap because Python's heapq is a min-heap, and I needed to remove the largest crack first. I also kept a running total of the sizes of the remaining cracks. Since every crack grows by one at the end of each time unit, I added the number of remaining cracks to the total instead of going through each crack individually. Another way I improved the running time was by skipping time units when there were no cracks to repair. I calculated how much water drained during that gap and jumped directly to the next arrival time. This was especially useful for flood_11.txt, where the time values were very large. I also used buffered input reading to help with the larger input files. The overall time complexity of my algorithm is O(n log n), where n is the total number of cracks. This is mainly due to adding and removing cracks from the heap. The space complexity is O(n) because both the input list and the heap depend on the number of cracks. 
+
+How to run: I ran the commands below in the terminal from my Final Exam folder. All the results matched the expected outputs in the exam. In the commands, I used the -Raw option in PowerShell for this problem to read the entire input file at once rather than line by line, which helped reduce the running time for the larger files. 
+
+Commands: 
+
+Get-Content -Raw "Final Exam Input Files\flood_1.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_2.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_3.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_4.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_5.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_6.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_7.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_8.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_9.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_10.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_11.txt" | python problem2.py
+
+Get-Content -Raw "Final Exam Input Files\flood_12.txt" | python problem2.py
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
