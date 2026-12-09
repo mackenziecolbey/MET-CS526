@@ -62,8 +62,31 @@ Get-Content -Raw "Final Exam Input Files\flood_11.txt" | python problem2.py
 Get-Content -Raw "Final Exam Input Files\flood_12.txt" | python problem2.py
 
 
+PROBLEM 3:
 
+Algorithm: For this problem, I used Kruskal's algorithm to find the minimum spanning tree of the park. I represented each site as a vertex and each trail as an undirected edge, where the weight of the edge represents the cost of paving the trail. The main idea behind my algorithm is to select the cheapest available trail that connects two previous disconnected groups of sites. I first sorted the trails by cost in ascending order. Since Python's sort is stable, trails with the same cost are considered in the order they appear in the input file. I then went through the sorted trails and used my union find structure to determine whether adding each trail would create a cycle. If it did not create a cycle, I added the trail to the list of selected trails and updated the total cost. The algorithm stops when n-1 trails have been selected, where n is the total number of sites. If fewer than n-1 trails are selected after going through all the available trails, the park cannot be fully connected. 
 
+Union find structure: I implemented my own union-find structure using two dictionaries to store the parent of each site and the size of each group. Initially, every site is its own parent and belongs to a group of size one. The find() method finds the root of the group that a site belongs to. I used path compression to update the parent of each visited site directly to its root, making future searches more efficient. The union() method compared the roots of the two sites. If both sites have the same root, they are already connected, meaning that adding the trail would create a cycle. But, in this case, the trail is rejected. If the roots are different, the two groups are combined. I used union by size, which attaches the smaller group to the larger group to prevent the structure from becoming really deep. This also handles trails that connects a site to itself and repeated trails between sites. 
+
+How to run: I ran the commands below in the terminal from my Final Exam folder. All the results matched the expected outputs in the exam.
+
+Commands:
+
+Get-Content "Final Exam Input Files\park_input1.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input2.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input3.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input4.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input5.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input6.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input7.txt" | python problem3.py
+
+Get-Content "Final Exam Input Files\park_input8.txt" | python problem3.py
 
 
 
